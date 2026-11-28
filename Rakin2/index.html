@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rakin es un reto interactivo para entrenar la lógica de programación y la resolución de algoritmos.">
+  <title>Rakin · Entrena tu lógica de programación</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">R</span>
+        <span class="brand__name">Rakin</span>
+      </div>
+      <p class="site-header__tagline">Lógica que se entrena</p>
+    </header>
+
+    <main id="contenido" class="app-main">
+
+      <!-- ============================================================
+           PANTALLA 1 · BIENVENIDA
+           ============================================================ -->
+      <section id="screen-welcome" class="screen screen--welcome" aria-labelledby="welcome-title">
+        <div class="card welcome-card">
+          <span class="eyebrow">Reto de lógica · 5 preguntas</span>
+          <h1 id="welcome-title">Piensa como un programador.</h1>
+          <p class="welcome__lead">
+            Rakin convierte la resolución de algoritmos en un reto corto y divertido.
+            Responde, acumula puntos según la dificultad y descubre tu nivel.
+          </p>
+
+          <ul class="feature-list">
+            <li>5 problemas de lógica y código</li>
+            <li>Puntos extra en las preguntas difíciles</li>
+            <li>Resultados y racha en tiempo real</li>
+          </ul>
+
+          <form id="start-form" class="start-form" novalidate>
+            <div class="field">
+              <label for="question-section">Sección temática</label>
+              <select id="question-section" name="questionSection">
+  <option value="todas">Todas las secciones</option>
+  <option value="aritmetica">Aritmética</option>
+  <option value="algebra">Álgebra</option>
+  <option value="geometria">Geometría</option>
+  <option value="trigonometria">Trigonometría</option>
+  <option value="calculo">Cálculo</option>
+  <option value="estadistica">Estadística</option>
+  <option value="probabilidad">Probabilidad</option>
+  <option value="logica-acertijos">Lógica y acertijos matemáticos</option>
+  <option value="calculo-mental">Cálculo mental</option>
+  <option value="historia-matematicas">Historia de las matemáticas</option>
+</select>
+            </div>
+
+            <div class="field">
+              <label for="question-difficulty">Dificultad</label>
+              <select id="question-difficulty" name="questionDifficulty">
+                <option value="todas">Todas las dificultades</option>
+                <option value="facil">Fácil (10 pts)</option>
+                <option value="media">Media (20 pts)</option>
+                <option value="dificil">Difícil (30 pts)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="student-name">¿Cómo te llamas?</label>
+              <input
+                id="student-name"
+                name="studentName"
+                type="text"
+                autocomplete="name"
+                placeholder="Escribe tu nombre"
+                maxlength="40"
+                aria-describedby="name-hint name-error"
+                required
+              >
+              <p id="name-hint" class="field__hint">Usaremos tu nombre para personalizar los resultados.</p>
+              <p id="name-error" class="field__error" role="alert" hidden></p>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--large">
+              Iniciar Reto <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </div>
+
+        <p class="welcome__note">
+          Consejo: también puedes responder con las teclas <kbd>1</kbd>–<kbd>4</kbd>.
+        </p>
+      </section>
+
+      <!-- ============================================================
+           PANTALLA 2 · QUIZ
+           ============================================================ -->
+      <section id="screen-quiz" class="screen screen--quiz" aria-labelledby="question-title" hidden>
+        <div class="quiz-topbar">
+          <div class="quiz-topbar__progress">
+           <div class="quiz-topbar__meta">
+              <span id="question-counter" class="question-counter">Pregunta 1 de 5</span>
+              <div class="quiz-topbar__badges">
+                <span id="section-badge" class="badge badge--section">General</span>
+                <span id="difficulty-badge" class="badge badge--easy">Fácil · 10 pts</span>
+              </div>
+            </div>
+            <div
+              id="quiz-progress"
+              class="progress-track"
+              role="progressbar"
+              aria-labelledby="question-counter"
+              aria-valuemin="0"
+              aria-valuemax="5"
+              aria-valuenow="1"
+            >
+              <span id="quiz-progress-fill" class="progress-track__fill" style="width: 20%"></span>
+            </div>
+          </div>
+
+          <div class="scoreboard" role="group" aria-label="Marcador en tiempo real">
+            <div class="score-pill score-pill--points">
+              <span class="score-pill__label">Puntos</span>
+              <strong id="score-value">0</strong>
+            </div>
+            <div class="score-pill score-pill--streak">
+              <span class="score-pill__label">Racha</span>
+              <strong id="streak-value">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card question-card">
+          <h2 id="question-title" class="question-card__title" tabindex="-1"></h2>
+
+          <div
+            id="options-container"
+            class="options"
+            role="group"
+            aria-labelledby="question-title"
+          ></div>
+
+          <div id="feedback" class="feedback" role="status" aria-live="polite" hidden>
+            <p id="feedback-text" class="feedback__text"></p>
+          </div>
+
+          <div class="question-actions">
+            <p id="keyboard-hint" class="keyboard-hint">
+              Pulsa <kbd>1</kbd>–<kbd>4</kbd> para responder.
+            </p>
+            <button id="next-btn" type="button" class="btn btn--primary" hidden>
+              <span id="next-label">Siguiente pregunta</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           PANTALLA 3 · RESULTADOS
+           ============================================================ -->
+      <section id="screen-results" class="screen screen--results" aria-labelledby="results-title" hidden>
+        <div class="card results-card">
+          <span class="eyebrow">Reto completado</span>
+          <h2 id="results-title" class="results__title" tabindex="-1">
+            ¡Buen trabajo, <span id="result-name">estudiante</span>!
+          </h2>
+          <p id="result-message" class="results__message"></p>
+
+          <div class="results__score">
+            <p class="results__score-main">
+              <strong id="final-score">0</strong>
+              <span class="results__score-total">/ <span id="max-score">90</span> pts</span>
+            </p>
+            <p id="final-percentage" class="results__percentage">0%</p>
+          </div>
+
+          <div class="performance">
+            <div class="performance__head">
+              <span>Desempeño</span>
+              <span id="performance-label">Sin evaluar</span>
+            </div>
+            <div
+              id="performance-bar"
+              class="performance__track"
+              role="progressbar"
+              aria-labelledby="performance-label"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <span id="performance-fill" class="performance__fill" style="width: 0%"></span>
+            </div>
+          </div>
+
+          <dl class="stats-grid">
+            <div class="stat">
+              <dt>Aciertos</dt>
+              <dd id="stat-correct">0 / 5</dd>
+            </div>
+            <div class="stat">
+              <dt>Mejor racha</dt>
+              <dd id="stat-streak">0</dd>
+            </div>
+            <div class="stat">
+              <dt>Precisión</dt>
+              <dd id="stat-accuracy">0%</dd>
+            </div>
+          </dl>
+
+          <div class="results__actions">
+            <button id="restart-btn" type="button" class="btn btn--primary btn--large">
+              Reiniciar Quiz
+            </button>
+            <button id="home-btn" type="button" class="btn btn--ghost">
+              Cambiar de estudiante
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>Rakin · Proyecto educativo de lógica de programación</p>
+    </footer>
+  </div>
+</body>
+</html>
